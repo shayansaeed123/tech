@@ -1,0 +1,241 @@
+body { font-family: 'Montserrat', sans-serif; }
+
+ /* Navbar Default (Transparent) */
+.transparent-navbar {
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+.transparent-navbar .nav-link,
+.transparent-navbar .navbar-brand {
+  color: #fff !important;
+  transition: color 0.3s ease;
+}
+
+/* Navbar Scrolled (White background + dark text) */
+.navbar-scrolled {
+  background: #0A1737 !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand {
+  color: #fff !important;
+}
+.navbar-scrolled .nav-link:hover {
+  color: #0e6bff !important;
+}
+
+/* Toggler Custom Always Visible */
+.navbar-toggler {
+  border: none;
+}
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Default → white hamburger */
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Scrolled → black hamburger */
+.navbar-scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(0,0,0,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-logo {
+  height: 50px;     /* logo height fix */
+  width: auto;      /* aspect ratio maintain */
+}
+
+/* Mobile menu background fix */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: #0A1737; /* white background for mobile menu */
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+  .navbar-collapse .nav-link {
+    color: #fff !important; /* black text for mobile menu */
+  }
+  .navbar-collapse .nav-link:hover {
+    color: #0e6bff !important;
+  }
+}
+
+  
+
+/* Dark overlay on carousel images */
+.carousel-item {
+  position: relative;
+}
+
+.carousel-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* darkness adjust karo */
+  z-index: 1;
+}
+
+/* Text always above overlay */
+.carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: #fff;
+  width: 100%;
+}
+/* Hero Carousel Text */
+/* .carousel-caption {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 15px;
+} */
+
+.carousel-title {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.carousel-text {
+  font-size: 1.2rem;
+  margin-top: 15px;
+}
+
+.carousel-sub {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.carousel-sub span {
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.carousel-sub span.active,
+.carousel-sub span:hover {
+  opacity: 1;
+  color: #0e6bff;
+}
+
+/* Responsive text sizes */
+@media (max-width: 991px) {
+  .carousel-title { font-size: 2rem; }
+  .carousel-text { font-size: 1rem; }
+  .carousel-sub { font-size: 1rem; gap: 15px; }
+}
+@media (max-width: 576px) {
+  .carousel-title { font-size: 1.4rem; }
+  .carousel-text { font-size: 0.9rem; }
+  .carousel-sub { font-size: 0.9rem; gap: 10px; flex-direction: column; }
+}
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #fff;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+.carousel-indicators .active {
+  background-color: #0e6bff;
+  opacity: 1;
+}
+
+/* Container */
+.logo-slider {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  padding: 20px 0;
+  background: #fff;
+}
+
+/* Track */
+.logo-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;          /* ✅ make track fit content */
+  gap: 80px;
+  animation: scroll-left 30s linear infinite; /* ✅ smooth infinite scroll */
+}
+
+.logo-track img {
+  height: 100px;
+  max-width: 200px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: grayscale(20%);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.logo-track img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .logo-track img {
+    height: 80px;
+    max-width: 150px;
+  }
+}
+@media (max-width: 576px) {
+  .logo-track img {
+    height: 60px;
+    max-width: 120px;
+  }
+}
+
+/* Infinite scroll keyframes */
+@keyframes scroll-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* ✅ move by half (because we duplicated logos) */
+}
+
+/* Tiles */
+.tile { height: 220px; background-size: cover; border-radius: 12px; position: relative; overflow: hidden; transition: transform .4s; }
+.tile:hover { transform: scale(1.05); }
+.tile .overlay { background: linear-gradient(0deg, rgba(0,0,0,0.6), transparent); color: #fff; padding: 20px; position: absolute; bottom: 0; width: 100%; }
+
+/* Cards hover */
+.hover-card { transition: all .3s ease; border-radius: 12px; overflow: hidden; }
+.hover-card:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+/* Gallery */
+.hover-img img { width: 100%; height: 360px; object-fit: cover; transition: transform .4s; border-radius: 12px; }
+.hover-img:hover img { transform: scale(1.08); }
+
+/* Partner logos */
+.partner-logos img { max-height: 60px; opacity:.7; transition: all .3s; filter: grayscale(100%); }
+.partner-logos img:hover { opacity: 1; filter: grayscale(0); transform: scale(1.1); }
+
+/* About cards */
+.about-cards .card img { height: 200px; object-fit: cover; transition: transform .4s; }
+.about-cards .card:hover img { transform: scale(1.05); }
+
+/* Footer */
+footer { background:#f8f9fa; padding: 50px 0; }
+footer a { text-decoration:none; color:#555; transition: color .3s; }
+footer a:hover { color:#0e6bff; }
+
+@media(max-width:768px){
+  .carousel-caption h1{font-size:1.5rem;}
+  .carousel-caption p{font-size:.9rem;}
+  .tile{height:160px;}
+  .hover-img img{height:220px;}
+}
